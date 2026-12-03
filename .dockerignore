@@ -6,3 +6,5 @@ target/
 surefire-reports/
 test-classes/
 testCompile/
+servigest.sql
+wrapper/

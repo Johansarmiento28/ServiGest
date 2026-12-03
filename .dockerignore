@@ -1,0 +1,8 @@
+target/
+.git/
+.idea/
+*.iml
+*.log
+surefire-reports/
+test-classes/
+testCompile/

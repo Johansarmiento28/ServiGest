@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - ServiGest</title>
+
+    <style>
+        :root {
+            --fondo: #060a16;
+            --fondo-2: #0b1226;
+            --cristal: rgba(255, 255, 255, .045);
+            --borde: rgba(148, 163, 255, .16);
+            --texto: #e8ecf8;
+            --texto-suave: #93a0c0;
+            --cian: #22d3ee;
+            --violeta: #8b5cf6;
+            --rojo: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--texto);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            background:
+                radial-gradient(900px 500px at 12% -10%, rgba(139, 92, 246, .28), transparent 60%),
+                radial-gradient(800px 500px at 95% 0%, rgba(34, 211, 238, .20), transparent 60%),
+                linear-gradient(180deg, var(--fondo-2), var(--fondo) 55%);
+            background-attachment: fixed;
+        }
+
+        /* Cuadrícula tecnológica de fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(148, 163, 255, .06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 255, .06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ---------- Encabezado ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 35px;
+            background: rgba(6, 10, 22, .65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .marca-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #04101c;
+            background: linear-gradient(135deg, var(--cian), var(--violeta));
+            box-shadow: 0 0 22px rgba(34, 211, 238, .45);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sesion {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 16px 5px 5px;
+            border-radius: 999px;
+            font-size: .92rem;
+            background: var(--cristal);
+            border: 1px solid var(--borde);
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: .9rem;
+            text-transform: uppercase;
+            color: #04101c;
+            background: linear-gradient(135deg, var(--cian), var(--violeta));
+        }
+
+        .salir {
+            padding: 9px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(244, 63, 94, .5);
+            background: rgba(244, 63, 94, .12);
+            color: #ffb4c0;
+            cursor: pointer;
+            font-size: .92rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: background .2s, box-shadow .2s, color .2s;
+        }
+
+        .salir:hover {
+            background: var(--rojo);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(244, 63, 94, .5);
+        }
+
+        /* ---------- Contenido ---------- */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 56px 20px 50px;
+        }
+
+        .bienvenida {
+            margin-bottom: 44px;
+        }
+
+        .bienvenida h2 {
+            margin: 0 0 10px;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            background: linear-gradient(90deg, #ffffff 0%, var(--cian) 55%, var(--violeta) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .bienvenida p {
+            margin: 0;
+            max-width: 56ch;
+            font-size: 1.1rem;
+            color: var(--texto-suave);
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .tarjeta {
+            --x: 50%;
+            --y: 50%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 26px 24px 24px;
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--texto);
+            background: var(--cristal);
+            border: 1px solid var(--borde);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            overflow: hidden;
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+
+        /* Luz que sigue al cursor */
+        .tarjeta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px circle at var(--x) var(--y), rgba(34, 211, 238, .18), transparent 65%);
+            opacity: 0;
+            transition: opacity .3s;
+            pointer-events: none;
+        }
+
+        .tarjeta:hover,
+        .tarjeta:focus-visible {
+            transform: translateY(-5px);
+            border-color: rgba(34, 211, 238, .55);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .45), 0 0 26px rgba(34, 211, 238, .18);
+            outline: none;
+        }
+
+        .tarjeta:hover::before,
+        .tarjeta:focus-visible::before {
+            opacity: 1;
+        }
+
+        .tarjeta:focus-visible {
+            outline: 2px solid var(--cian);
+            outline-offset: 3px;
+        }
+
+        .icono {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+            color: var(--cian);
+            background: rgba(34, 211, 238, .08);
+            border: 1px solid rgba(34, 211, 238, .28);
+            transition: background .25s, color .25s, box-shadow .25s;
+        }
+
+        .icono svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .tarjeta:hover .icono,
+        .tarjeta:focus-visible .icono {
+            color: #04101c;
+            background: linear-gradient(135deg, var(--cian), var(--violeta));
+            border-color: transparent;
+            box-shadow: 0 0 22px rgba(34, 211, 238, .5);
+        }
+
+        .tarjeta h3 {
+            position: relative;
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 650;
+            color: #fff;
+        }
+
+        .tarjeta p {
+            position: relative;
+            margin: 0;
+            font-size: .95rem;
+            color: var(--texto-suave);
+        }
+
+        .flecha {
+            position: absolute;
+            top: 26px;
+            right: 22px;
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: rgba(147, 160, 192, .5);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke .25s, transform .25s;
+        }
+
+        .tarjeta:hover .flecha {
+            stroke: var(--cian);
+            transform: translateX(3px);
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--texto-suave);
+            font-size: .85rem;
+            padding-bottom: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 12px 18px;
+            }
+
+            main {
+                padding-top: 36px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="marca">
+        <div class="marca-logo">S</div>
+        <h1>ServiGest</h1>
+    </div>
+
+    <div class="sesion">
+        <span class="usuario">
+            <span class="avatar" id="avatar"></span>
+            <span>
+                <strong sec:authentication="name" id="nombreUsuario"></strong>
+            </span>
+        </span>
+
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="salir">Salir</button>
+        </form>
+    </div>
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h2>Panel principal</h2>
+        <p>Bienvenido al Sistema de Gestión de Servicios.</p>
+    </section>
+
+    <section class="menu">
+
+        <a th:href="@{/admin/clientes}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Clientes</h3>
+            <p>Registrar, consultar, editar y eliminar clientes.</p>
+        </a>
+
+        <a th:href="@{/admin/trabajadores}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Trabajadores</h3>
+            <p>Administrar la información de los trabajadores.</p>
+        </a>
+
+        <a th:href="@{/admin/tipos-servicio}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Tipos de servicio</h3>
+            <p>Gestionar las categorías de servicios.</p>
+        </a>
+
+        <a th:href="@{/admin/servicios}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Servicios</h3>
+            <p>Administrar los servicios y sus precios.</p>
+        </a>
+
+        <a th:href="@{/admin/operaciones}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Operaciones</h3>
+            <p>Registrar y consultar operaciones realizadas.</p>
+        </a>
+
+        <a th:href="@{/admin/reportes}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Reportes</h3>
+            <p>Consultar información general del sistema.</p>
+        </a>
+
+        <a th:href="@{/admin/usuarios}" class="tarjeta"
+           sec:authorize="hasRole('ADMIN')">
+            <span class="icono"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Usuarios</h3>
+            <p>Administrar cuentas y roles de acceso.</p>
+        </a>
+
+        <a th:href="@{/configuracion}" class="tarjeta">
+            <span class="icono"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <svg class="flecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+            <h3>Configuración</h3>
+            <p>Cambiar la contraseña de tu cuenta.</p>
+        </a>
+
+    </section>
+
+</main>
+
+<footer>ServiGest · Sistema de Gestión de Servicios</footer>
+
+<script>
+    // Inicial del usuario en el círculo del encabezado
+    (function () {
+        var nombre = document.getElementById('nombreUsuario');
+        var avatar = document.getElementById('avatar');
+        if (nombre && avatar) {
+            avatar.textContent = (nombre.textContent.trim().charAt(0) || '?');
+        }
+    })();
+
+    // Luz que sigue al cursor dentro de cada tarjeta
+    document.querySelectorAll('.tarjeta').forEach(function (t) {
+        t.addEventListener('pointermove', function (e) {
+            var r = t.getBoundingClientRect();
+            t.style.setProperty('--x', (e.clientX - r.left) + 'px');
+            t.style.setProperty('--y', (e.clientY - r.top) + 'px');
+        });
+    });
+</script>
+
+</body>
+</html>

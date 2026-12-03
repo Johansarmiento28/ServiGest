@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Cliente - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 650px; margin: auto; background: white; padding: 30px; border-radius: 12px; }
+        h1 { color: #172554; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input { width: 100%; padding: 11px; margin-top: 6px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
+        button, a { display: inline-block; margin-top: 20px; padding: 11px 18px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        button { background: #2563eb; color: white; }
+        a { background: #64748b; color: white; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+
+    <h1 th:text="${cliente.id == null ? 'Registrar cliente' : 'Editar cliente'}"></h1>
+
+    <form th:action="${cliente.id == null ? '/admin/clientes/guardar' : '/admin/clientes/actualizar'}"
+          method="post">
+
+        <input type="hidden" name="id" th:value="${cliente.id}">
+
+        <label>Documento</label>
+        <input type="text" name="documento" th:value="${cliente.documento}" required>
+
+        <label>Nombres</label>
+        <input type="text" name="nombres" th:value="${cliente.nombres}" required>
+
+        <label>Apellidos</label>
+        <input type="text" name="apellidos" th:value="${cliente.apellidos}" required>
+
+        <label>Teléfono</label>
+        <input type="text" name="telefono" th:value="${cliente.telefono}" required>
+
+        <label>Correo electrónico</label>
+        <input type="email" name="correo" th:value="${cliente.correo}" required>
+
+        <label>Dirección</label>
+        <input type="text" name="direccion" th:value="${cliente.direccion}" required>
+
+        <button type="submit">Guardar cliente</button>
+        <a th:href="@{/admin/clientes}">Cancelar</a>
+    </form>
+
+</div>
+</body>
+</html>
+

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Servicio - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        button, a { display: inline-block; margin-top: 20px; padding: 11px 16px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        button { background: #2563eb; color: white; }
+        a { background: #64748b; color: white; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+
+    <h1 th:text="${servicio.id == null ? 'Registrar servicio' : 'Editar servicio'}"></h1>
+
+    <form th:action="${servicio.id == null ? '/admin/servicios/guardar' : '/admin/servicios/actualizar'}"
+          th:object="${servicio}" method="post">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <label>Nombre</label>
+        <input type="text" th:field="*{nombre}" required/>
+
+        <label>Descripción</label>
+        <textarea th:field="*{descripcion}" rows="3"></textarea>
+
+        <label>Precio</label>
+        <input type="number" th:field="*{precio}" min="0" step="0.01" required/>
+
+        <label>Tipo de servicio</label>
+        <select name="tipoId" required>
+            <option value="">Seleccione un tipo</option>
+            <option th:each="tipo : ${tipos}"
+                    th:value="${tipo.id}"
+                    th:text="${tipo.nombre}"
+                    th:selected="${servicio.tipoServicio != null and servicio.tipoServicio.id == tipo.id}">
+            </option>
+        </select>
+
+        <button type="submit">Guardar servicio</button>
+        <a th:href="@{/admin/servicios}">Cancelar</a>
+    </form>
+
+</div>
+</body>
+</html>
+

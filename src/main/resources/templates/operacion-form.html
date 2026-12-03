@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Operación - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        button, a { display: inline-block; margin-top: 20px; padding: 11px 16px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        button { background: #2563eb; color: white; }
+        a { background: #64748b; color: white; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Registrar operación</h1>
+
+    <form th:action="@{/admin/operaciones/guardar}" method="post">
+
+        <label>Cliente</label>
+        <select name="clienteId" required>
+            <option value="">Seleccione un cliente</option>
+            <option th:each="cliente : ${clientes}"
+                    th:value="${cliente.id}"
+                    th:text="${cliente.nombres + ' ' + cliente.apellidos}">
+            </option>
+        </select>
+
+        <label>Trabajador</label>
+        <select name="trabajadorId" required>
+            <option value="">Seleccione un trabajador</option>
+            <option th:each="trabajador : ${trabajadores}"
+                    th:value="${trabajador.id}"
+                    th:text="${trabajador.nombres + ' ' + trabajador.apellidos}">
+            </option>
+        </select>
+
+        <label>Servicio</label>
+        <select name="servicioId" required>
+            <option value="">Seleccione un servicio</option>
+            <option th:each="servicio : ${servicios}"
+                    th:value="${servicio.id}"
+                    th:text="${servicio.nombre + ' - $' + servicio.precio}">
+            </option>
+        </select>
+
+        <label>Cantidad</label>
+        <input type="number" name="cantidad" min="1" value="1" required/>
+
+        <label>Observaciones</label>
+        <textarea name="observaciones" rows="4"></textarea>
+
+        <button type="submit">Guardar operación</button>
+        <a th:href="@{/admin/operaciones}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>
+

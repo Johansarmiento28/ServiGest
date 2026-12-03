@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 950px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        a, button { padding: 10px 15px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        .nuevo { background: #2563eb; color: white; }
+        .eliminar { background: #dc2626; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #172554; color: white; }
+        .mensaje { color: green; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Administración de Usuarios</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+    <a th:href="@{/admin/usuarios/nuevo}" class="nuevo">+ Nuevo usuario</a>
+
+    <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Roles</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="usuario : ${usuarios}">
+            <td th:text="${usuario.username}"></td>
+            <td>
+                <span th:each="rol, iter : ${usuario.roles}"
+                      th:text="${rol.nombre + (iter.last ? '' : ', ')}"></span>
+            </td>
+            <td th:text="${usuario.activo ? 'Activo' : 'Inactivo'}"></td>
+            <td>
+                <form th:if="${usuario.username != 'admin'}"
+                      th:action="@{/admin/usuarios/eliminar/{id}(id=${usuario.id})}"
+                      method="post"
+                      onsubmit="return confirm('¿Eliminar este usuario?')">
+                    <button type="submit" class="eliminar">Eliminar</button>
+                </form>
+                <span th:if="${usuario.username == 'admin'}">Principal</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+

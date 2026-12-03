@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - ServiGest</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+            color: #333;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            color: #17365d;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button, .volver {
+            background: #17365d;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .tarjeta {
+            background: #eaf0f8;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .tarjeta h3 {
+            margin: 0;
+            color: #17365d;
+        }
+
+        .numero {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 30px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f4f7;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .contenedor {
+                padding: 0;
+            }
+
+            .acciones {
+                display: none;
+            }
+
+            .tarjeta {
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="acciones">
+        <a th:href="@{/inicio}" class="volver">Volver al inicio</a>
+        <button onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <h1>Reportes generales</h1>
+    <p>Resumen de información registrada en el sistema ServiGest.</p>
+
+    <div class="resumen">
+
+        <div class="tarjeta">
+            <h3>Clientes</h3>
+            <div class="numero" th:text="${totalClientes}">0</div>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Trabajadores</h3>
+            <div class="numero" th:text="${totalTrabajadores}">0</div>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Servicios</h3>
+            <div class="numero" th:text="${totalServicios}">0</div>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Operaciones</h3>
+            <div class="numero" th:text="${totalOperaciones}">0</div>
+        </div>
+
+    </div>
+
+    <h2>Listado de clientes</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Documento</th>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cliente : ${clientes}">
+                <td th:text="${cliente.id}"></td>
+                <td th:text="${cliente.documento}"></td>
+                <td th:text="${cliente.nombres}"></td>
+                <td th:text="${cliente.apellidos}"></td>
+                <td th:text="${cliente.telefono}"></td>
+                <td th:text="${cliente.correo}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Listado de trabajadores</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Documento</th>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Cargo</th>
+                <th>Teléfono</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="trabajador : ${trabajadores}">
+                <td th:text="${trabajador.id}"></td>
+                <td th:text="${trabajador.documento}"></td>
+                <td th:text="${trabajador.nombres}"></td>
+                <td th:text="${trabajador.apellidos}"></td>
+                <td th:text="${trabajador.cargo}"></td>
+                <td th:text="${trabajador.telefono}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Listado de servicios</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Tipo de servicio</th>
+                <th>Precio</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="servicio : ${servicios}">
+                <td th:text="${servicio.id}"></td>
+                <td th:text="${servicio.nombre}"></td>
+                <td th:text="${servicio.tipoServicio.nombre}"></td>
+                <td th:text="${servicio.precio}"></td>
+                <td th:text="${servicio.activo ? 'Activo' : 'Inactivo'}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Listado de operaciones</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Trabajador</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="operacion : ${operaciones}">
+                <td th:text="${operacion.id}"></td>
+                <td th:text="${operacion.fecha}"></td>
+                <td th:text="${operacion.cliente.nombres + ' ' + operacion.cliente.apellidos}"></td>
+                <td th:text="${operacion.trabajador.nombres + ' ' + operacion.trabajador.apellidos}"></td>
+                <td th:text="${operacion.total}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

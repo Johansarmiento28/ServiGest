@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Trabajador - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        button, a { display: inline-block; margin-top: 20px; padding: 11px 16px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        button { background: #2563eb; color: white; }
+        a { background: #64748b; color: white; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+
+    <h1 th:text="${trabajador.id == null ? 'Registrar trabajador' : 'Editar trabajador'}"></h1>
+
+    <form th:action="${trabajador.id == null ? '/admin/trabajadores/guardar' : '/admin/trabajadores/actualizar'}"
+          th:object="${trabajador}" method="post">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <label>Documento</label>
+        <input type="text" th:field="*{documento}" required/>
+
+        <label>Nombres</label>
+        <input type="text" th:field="*{nombres}" required/>
+
+        <label>Apellidos</label>
+        <input type="text" th:field="*{apellidos}" required/>
+
+        <label>Teléfono</label>
+        <input type="text" th:field="*{telefono}"/>
+
+        <label>Correo electrónico</label>
+        <input type="email" th:field="*{correo}"/>
+
+        <label>Cargo</label>
+        <input type="text" th:field="*{cargo}" required/>
+
+        <button type="submit">Guardar trabajador</button>
+        <a th:href="@{/admin/trabajadores}">Cancelar</a>
+    </form>
+
+</div>
+</body>
+</html>
+

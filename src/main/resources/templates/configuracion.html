@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Configuración - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 650px; margin: auto; background: white; padding: 30px; border-radius: 12px; }
+        h1 { color: #172554; }
+        a { display: inline-block; margin-top: 15px; padding: 12px 18px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; }
+        .volver { background: #64748b; }
+        .mensaje { color: green; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Configuración del sistema</h1>
+
+    <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <p>Administra las opciones de seguridad de tu cuenta.</p>
+
+    <a th:href="@{/configuracion/contrasena}">Cambiar contraseña</a>
+    <br>
+    <a th:href="@{/inicio}" class="volver">Volver al inicio</a>
+</div>
+</body>
+</html>

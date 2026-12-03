@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Clientes - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; margin: 0; padding: 30px; }
+        .contenedor { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        a, button { padding: 10px 15px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        .nuevo { background: #2563eb; color: white; }
+        .editar { background: #f59e0b; color: white; }
+        .eliminar { background: #dc2626; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #172554; color: white; }
+        .mensaje { color: green; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Gestión de Clientes</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+    <a th:href="@{/admin/clientes/nuevo}" class="nuevo">+ Nuevo cliente</a>
+
+    <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Documento</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cliente : ${clientes}">
+            <td th:text="${cliente.documento}"></td>
+            <td th:text="${cliente.nombres}"></td>
+            <td th:text="${cliente.apellidos}"></td>
+            <td th:text="${cliente.telefono}"></td>
+            <td th:text="${cliente.correo}"></td>
+            <td>
+                <a th:href="@{/admin/clientes/editar/{id}(id=${cliente.id})}"
+                   class="editar">Editar</a>
+
+                <form th:action="@{/admin/clientes/eliminar/{id}(id=${cliente.id})}"
+                      method="post" style="display:inline">
+                    <button class="eliminar" type="submit"
+                            onclick="return confirm('¿Eliminar este cliente?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(clientes)}">
+            <td colspan="6">No hay clientes registrados.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+

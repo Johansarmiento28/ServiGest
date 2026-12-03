@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tipos de Servicio - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        a, button { padding: 10px 15px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        .nuevo { background: #2563eb; color: white; }
+        .editar { background: #f59e0b; color: white; }
+        .eliminar { background: #dc2626; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #172554; color: white; }
+        .mensaje { color: green; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Gestión de Tipos de Servicio</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+    <a th:href="@{/admin/tipos-servicio/nuevo}" class="nuevo">+ Nuevo tipo</a>
+
+    <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tipo : ${tipos}">
+            <td th:text="${tipo.nombre}"></td>
+            <td th:text="${tipo.descripcion}"></td>
+            <td>
+                <a th:href="@{/admin/tipos-servicio/editar/{id}(id=${tipo.id})}"
+                   class="editar">Editar</a>
+
+                <form th:action="@{/admin/tipos-servicio/eliminar/{id}(id=${tipo.id})}"
+                      method="post"
+                      onsubmit="return confirm('¿Eliminar este tipo de servicio?')">
+                    <button type="submit" class="eliminar">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(tipos)}">
+            <td colspan="3">No hay tipos de servicio registrados.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+

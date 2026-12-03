@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cambiar contraseña - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 550px; margin: auto; background: white; padding: 30px; border-radius: 12px; }
+        h1 { color: #172554; }
+        label { display: block; margin-top: 18px; font-weight: bold; }
+        input { width: 100%; padding: 11px; margin-top: 7px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        button, a { display: inline-block; margin-top: 20px; padding: 11px 16px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        button { background: #2563eb; color: white; }
+        a { background: #64748b; color: white; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Cambiar contraseña</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/configuracion/contrasena}" method="post">
+
+        <label>Contraseña actual</label>
+        <input type="password" name="actual" required/>
+
+        <label>Nueva contraseña</label>
+        <input type="password" name="nueva" minlength="6" required/>
+
+        <label>Confirmar nueva contraseña</label>
+        <input type="password" name="confirmar" minlength="6" required/>
+
+        <button type="submit">Actualizar contraseña</button>
+        <a th:href="@{/configuracion}">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>
+

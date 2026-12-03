@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Operaciones - ServiGest</title>
+    <style>
+        body { font-family: Arial; background: #f1f5f9; padding: 30px; }
+        .contenedor { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #172554; }
+        a, button { padding: 10px 15px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+        .nuevo { background: #2563eb; color: white; }
+        .eliminar { background: #dc2626; color: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #172554; color: white; }
+        .mensaje { color: green; }
+        form { display: inline; }
+    </style>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Gestión de Operaciones</h1>
+
+    <a th:href="@{/inicio}">Volver al inicio</a>
+    <a th:href="@{/admin/operaciones/nuevo}" class="nuevo">+ Nueva operación</a>
+
+    <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Trabajador</th>
+            <th>Total</th>
+            <th>Observaciones</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="operacion : ${operaciones}">
+            <td th:text="${operacion.fecha}"></td>
+            <td th:text="${operacion.cliente.nombres + ' ' + operacion.cliente.apellidos}"></td>
+            <td th:text="${operacion.trabajador.nombres + ' ' + operacion.trabajador.apellidos}"></td>
+            <td th:text="${operacion.total}"></td>
+            <td th:text="${operacion.observaciones}"></td>
+            <td>
+                <form th:action="@{/admin/operaciones/eliminar/{id}(id=${operacion.id})}"
+                      method="post"
+                      onsubmit="return confirm('¿Eliminar esta operación?')">
+                    <button type="submit" class="eliminar">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(operaciones)}">
+            <td colspan="6">No hay operaciones registradas.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+
